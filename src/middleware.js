@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 export function middleware(request) {
   const token = request.cookies.get('token')?.value;
   const { pathname } = request.nextUrl;
-
+  //protected Routes 
   const protectedRoutes = ['/addSchool', '/showSchools'];
   const isProtectedRoute = protectedRoutes.some(route => pathname.startsWith(route));
 
