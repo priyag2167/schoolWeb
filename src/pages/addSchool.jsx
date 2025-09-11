@@ -53,7 +53,7 @@ export default function AddSchoolPage() {
         <div className="header">
           <div className="topbar">
             <h1 className="title"><span className="icon">🏫</span><span className="grad">Add School</span></h1>
-            <button type="button" className="backBtn" aria-label="Back" onClick={() => router.push('/')}>Back</button>
+            <button type="button" className="backBtn" aria-label="Back" onClick={() => router.push('/showSchools')}>Back</button>
           </div>
           <p className="subtitle">Fill the details to add a new school.</p>
         </div>

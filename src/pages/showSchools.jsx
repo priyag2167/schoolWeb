@@ -79,7 +79,6 @@ export default function ShowSchoolsPage() {
         <div className="topbar">
           <h1 className="title"><span className="icon">🏫</span><span className="grad">All Schools</span></h1>
 
-          <button type="button" className="addBtn" aria-label="Add School" onClick={() => router.push('/addSchool')}>Add School</button>
           <div className="actions">
             <button type="button" className="addBtn" aria-label="Add School" onClick={() => router.push('/addSchool')}>Add School</button>
             <button type="button" className="logoutBtn" aria-label="Logout" onClick={handleLogout} disabled={loggingOut}>
