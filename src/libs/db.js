@@ -7,11 +7,8 @@ export async function connectDB() {
     user: process.env.DB_USER,
     password: process.env.DB_PASS,
     database: process.env.DB_NAME,
-<<<<<<< HEAD
-=======
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0,
->>>>>>> b5a0fc6 (Otp Code)
   });
 }
