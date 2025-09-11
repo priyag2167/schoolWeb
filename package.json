@@ -11,8 +11,15 @@
   "dependencies": {
     "@vercel/blob": "^0.23.4",
     "formidable": "^3.5.4",
+<<<<<<< HEAD
     "mysql2": "^3.14.4",
     "next": "15.5.2",
+=======
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.14.4",
+    "next": "15.5.2",
+    "nodemailer": "^7.0.6",
+>>>>>>> b5a0fc6 (Otp Code)
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "react-hook-form": "^7.62.0"

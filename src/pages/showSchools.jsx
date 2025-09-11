@@ -10,6 +10,10 @@ export default function ShowSchoolsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [query, setQuery] = useState('');
+<<<<<<< HEAD
+=======
+  const [loggingOut, setLoggingOut] = useState(false);
+>>>>>>> b5a0fc6 (Otp Code)
 
   useEffect(() => {
     let isMounted = true;
@@ -29,12 +33,65 @@ export default function ShowSchoolsPage() {
     return () => { isMounted = false; };
   }, []);
 
+<<<<<<< HEAD
+=======
+  // Ensure user is authenticated on mount and when restoring from bfcache
+  useEffect(() => {
+    let cancelled = false;
+    async function verifyAuth() {
+      try {
+        const res = await fetch('/api/auth/me', { method: 'GET' });
+        if (!res.ok && !cancelled) {
+          router.replace('/login');
+        }
+      } catch (_) {
+        if (!cancelled) router.replace('/login');
+      }
+    }
+    verifyAuth();
+    function handlePageShow() {
+      verifyAuth();
+    }
+    if (typeof window !== 'undefined') {
+      window.addEventListener('pageshow', handlePageShow);
+    }
+    return () => {
+      cancelled = true;
+      if (typeof window !== 'undefined') {
+        window.removeEventListener('pageshow', handlePageShow);
+      }
+    };
+  }, [router]);
+
+  async function handleLogout() {
+    try {
+      setLoggingOut(true);
+      const res = await fetch('/api/auth/logout', { method: 'POST' });
+      if (!res.ok) throw new Error('Failed to logout');
+      router.replace('/login');
+    } catch (e) {
+      alert(e.message || 'Failed to logout');
+    } finally {
+      setLoggingOut(false);
+    }
+  }
+
+>>>>>>> b5a0fc6 (Otp Code)
   return (
     <div className="page">
       <div className="header">
         <div className="topbar">
           <h1 className="title"><span className="icon">🏫</span><span className="grad">All Schools</span></h1>
+<<<<<<< HEAD
           <button type="button" className="addBtn" aria-label="Add School" onClick={() => router.push('/addSchool')}>Add School</button>
+=======
+          <div className="actions">
+            <button type="button" className="addBtn" aria-label="Add School" onClick={() => router.push('/addSchool')}>Add School</button>
+            <button type="button" className="logoutBtn" aria-label="Logout" onClick={handleLogout} disabled={loggingOut}>
+              {loggingOut ? 'Logging out…' : 'Logout'}
+            </button>
+          </div>
+>>>>>>> b5a0fc6 (Otp Code)
         </div>
         <p className="subtitle">Discover schools across cities.</p>
         <div className="searchWrap">
@@ -104,6 +161,10 @@ export default function ShowSchoolsPage() {
 
         .header { max-width: 1100px; margin: 0 auto 16px; }
         .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+<<<<<<< HEAD
+=======
+        .actions { display: inline-flex; align-items: center; gap: 10px; }
+>>>>>>> b5a0fc6 (Otp Code)
         .title {
           margin: 0 0 6px;
           display: flex;
@@ -162,6 +223,28 @@ export default function ShowSchoolsPage() {
         }
         .addBtn:hover { transform: translateY(-1px); filter: brightness(1.04); }
         .addBtn:active { transform: translateY(0); filter: brightness(0.98); }
+<<<<<<< HEAD
+=======
+        .logoutBtn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          padding: 12px 14px;
+          border-radius: 12px;
+          border: none;
+          color: #ffffff;
+          font-weight: 700;
+          cursor: pointer;
+          text-decoration: none;
+          background: linear-gradient(135deg, #f43f5e, #fb7185);
+          box-shadow: 0 12px 28px rgba(244, 63, 94, 0.35);
+          transition: transform 140ms ease, filter 140ms ease, box-shadow 140ms ease;
+          white-space: nowrap;
+        }
+        .logoutBtn:hover { transform: translateY(-1px); filter: brightness(1.04); }
+        .logoutBtn:active { transform: translateY(0); filter: brightness(0.98); }
+        .logoutBtn[disabled] { opacity: 0.7; cursor: not-allowed; }
+>>>>>>> b5a0fc6 (Otp Code)
         .subtitle { margin: 0 0 12px; color: #64748b; }
 
         .searchWrap { margin: 12px 0 6px; }
