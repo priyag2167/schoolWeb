@@ -49,6 +49,7 @@ export default function AddSchoolPage() {
         confirmLabel="Go to Schools"
         onConfirm={() => { setPopupOpen(false); router.push('/'); }}
       />
+      
       <div className="card">
         <div className="header">
           <div className="topbar">
